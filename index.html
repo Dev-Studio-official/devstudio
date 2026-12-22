@@ -154,17 +154,22 @@
             </div>
           </div>
 
-          <div class="form-group">
+                   <div class="form-group">
             <label class="group-label">Extra Notes or Ideas</label>
             <textarea name="Project_Notes" id="client-notes" rows="3" class="input" placeholder="Tell me about your business, social media links, or ideas..."></textarea>
+          </div>
+
+          <!-- Promo Code Field -->
+          <div class="form-group">
+            <label class="group-label">Have a Promo Code? (Optional)</label>
+            <input type="text" name="Promo_Code_Used" id="promo-code" class="input" placeholder="Enter code (e.g. FREEVIP)">
+            <small id="promo-msg" style="display:block; margin-top:6px; font-weight:600;"></small>
           </div>
 
           <button type="submit" id="submit-btn" class="btn btn-primary btn-full">Send My Website Specs</button>
           <p id="form-status" class="status-msg"></p>
         </form>
-      </div>
-    </div>
-  </section>
+
 
   <script src="script.js"></script>
 </body>
