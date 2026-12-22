@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevStudio | Custom Web Design & Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a href="#" class="logo">DEV<span>STUDIO</span></a>
+      <a href="#build" class="btn btn-primary">Build Your Quote</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Custom Websites Built Fast</span>
+      <h1>Websites That Help Local Businesses Get More Clients.</h1>
+      <p>Configure your site below to see a live price estimate, pick your brand color, and send your specs straight to me.</p>
+      <a href="#work" class="btn btn-outline">See My Recent Sites</a>
+    </div>
+  </section>
+
+  <!-- Portfolio Showcase -->
+  <section id="work" class="section">
+    <div class="container">
+      <h2 class="section-title">Recent Projects</h2>
+      <div class="grid-3">
+        <div class="work-card">
+          <div class="work-thumb">Auto Detailing Site</div>
+          <div class="work-info">
+            <h3>Apex Mobile Detailing</h3>
+            <p>Service packages, before/after gallery, and mobile booking request form.</p>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-thumb">Project 2 Preview</div>
+          <div class="work-info">
+            <h3>Your Second Site</h3>
+            <p>Short description of what you built and how it helps the client.</p>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-thumb">Project 3 Preview</div>
+          <div class="work-info">
+            <h3>Your Third Site</h3>
+            <p>Short description of what you built and how it helps the client.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Project Builder -->
+  <section id="build" class="section section-alt">
+    <div class="container">
+      <div class="builder-box">
+        <h2>Build Your Website Request</h2>
+        <p class="subtitle">Select what you need. Your estimate updates automatically.</p>
+
+        <!-- Live Price Estimator Bar -->
+        <div class="estimate-banner">
+          <div>
+            <span class="estimate-label">Estimated Starting Total</span>
+            <small class="estimate-note">No payment due now • Final quote sent after review</small>
+          </div>
+          <div class="estimate-amount" id="total-price">$15</div>
+        </div>
+
+        <form id="project-form" action="https://formsubmit.co" method="POST">
+          <input type="hidden" name="_subject" value="New Website Build Request!">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="Estimated_Total" id="hidden-total" value="$15">
+
+          <!-- Step 1: Site Type -->
+          <div class="form-group">
+            <label class="group-label">1. Choose your base website:</label>
+            <div class="option-grid">
+              <label class="select-card">
+                <input type="radio" name="Site_Type" value="One-Page Site ($15)" data-price="15" checked>
+                <span>One-Page Site — $15</span>
+                <small>Great for local services</small>
+              </label>
+              <label class="select-card">
+                <input type="radio" name="Site_Type" value="Multi-Page Site ($30)" data-price="30">
+                <span>Multi-Page — $30</span>
+                <small>Home, Services, Gallery, Contact</small>
+              </label>
+              <label class="select-card">
+                <input type="radio" name="Site_Type" value="Portfolio Site ($20)" data-price="20">
+                <span>Portfolio — $20</span>
+                <small>Showcase work & links</small>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 2: Extra Features (+$5 each) -->
+          <div class="form-group">
+            <label class="group-label">2. Add extra features (+$5 each):</label>
+            <div class="checkbox-list">
+              <label class="check-item">
+                <input type="checkbox" name="Features" value="Booking / Quote Form (+$5)" data-price="5">
+                <span>Booking / Quote Form (+$5)</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="Features" value="Photo Gallery (+$5)" data-price="5">
+                <span>Photo Gallery (+$5)</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="Features" value="Price Estimator (+$5)" data-price="5">
+                <span>Price Estimator (+$5)</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="Features" value="Domain & Hosting Setup (+$5)" data-price="5">
+                <span>Domain & Hosting Setup (+$5)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 3: Brand Color Picker -->
+          <div class="form-group">
+            <label class="group-label">3. Pick your main brand color:</label>
+            <div class="color-picker-row">
+              <input type="color" id="brand-color" name="Brand_Color_Hex" value="#0284c7" class="color-wheel">
+              <div class="color-details">
+                <span id="color-hex-text">#0284C7</span>
+                <small>Click the square to pick any custom color</small>
+              </div>
+              <div class="preset-swatches">
+                <button type="button" class="swatch" style="background:#0284c7" data-color="#0284c7"></button>
+                <button type="button" class="swatch" style="background:#c2410c" data-color="#c2410c"></button>
+                <button type="button" class="swatch" style="background:#15803d" data-color="#15803d"></button>
+                <button type="button" class="swatch" style="background:#b91c1c" data-color="#b91c1c"></button>
+                <button type="button" class="swatch" style="background:#6d28d9" data-color="#6d28d9"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Contact Info -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="group-label">Your Name / Business Name</label>
+              <input type="text" name="Client_Name" id="client-name" class="input" required placeholder="Alex / Smith Landscaping">
+            </div>
+            <div class="form-group">
+              <label class="group-label">Email or Phone Number</label>
+              <input type="text" name="Contact_Info" id="client-contact" class="input" required placeholder="alex@email.com or (555) 234-5678">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="group-label">Extra Notes or Ideas</label>
+            <textarea name="Project_Notes" id="client-notes" rows="3" class="input" placeholder="Tell me about your business, social media links, or ideas..."></textarea>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-full">Send My Website Specs</button>
+          <p id="form-status" class="status-msg"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
