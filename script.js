@@ -2,6 +2,7 @@
 const SECRET_FREE_CODE = "FREEVIP";
 
 document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("project-form");
   const totalDisplay = document.getElementById("total-price");
   const hiddenTotal = document.getElementById("hidden-total");
   const radios = document.querySelectorAll('input[name="Site_Type"]');
@@ -11,6 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const swatches = document.querySelectorAll(".swatch");
   const promoInput = document.getElementById("promo-code");
   const promoMsg = document.getElementById("promo-msg");
+  const submitBtn = document.getElementById("submit-btn");
+  const statusMsg = document.getElementById("form-status");
 
   // 1. Live Price Calculator + Promo Code Check
   function calculateTotal() {
@@ -64,5 +67,40 @@ document.addEventListener("DOMContentLoaded", () => {
     swatch.addEventListener("click", () => {
       updateBrandColor(swatch.dataset.color);
     });
+  });
+
+  // 3. Submit Form via Web3Forms API
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+    statusMsg.textContent = "";
+
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        statusMsg.style.color = "#15803d";
+        statusMsg.textContent = "✓ Sent! I received your website specs and will reach out soon.";
+        form.reset();
+        promoMsg.textContent = "";
+        updateBrandColor("#0284c7");
+        calculateTotal();
+      } else {
+        throw new Error(result.message || "Submission failed");
+      }
+    } catch (error) {
+      statusMsg.style.color = "#b91c1c";
+      statusMsg.textContent = "Something went wrong. Please email patr1ck6dr1scoll@gmail.com directly.";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send My Website Specs";
+    }
   });
 });
