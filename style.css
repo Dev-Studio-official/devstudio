@@ -298,3 +298,51 @@ a.work-card:hover {
   opacity: 0;
   animation: fadeSlideUp 0.7s ease-out 0.45s forwards;
 }
+
+/* Terms & Scope Grid */
+.terms-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.terms-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 12px rgba(35, 31, 26, 0.05);
+}
+
+.terms-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.terms-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.terms-card li {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+  padding-left: 14px;
+  border-left: 2px solid var(--border);
+}
+
+.terms-card li strong {
+  color: var(--text);
+}
+
+@media (max-width: 768px) {
+  .terms-grid {
+    grid-template-columns: 1fr;
+  }
+}
