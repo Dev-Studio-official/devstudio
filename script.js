@@ -1,5 +1,6 @@
-// Change your secret free promo code here (keep it ALL CAPS):
+// Promo codes (keep ALL CAPS):
 const SECRET_FREE_CODE = "FREEVIP";
+const HOLIDAY_CODE = "HOLIDAYFREE";
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("project-form");
@@ -33,11 +34,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const enteredCode = promoInput.value.trim().toUpperCase();
 
-    if (enteredCode === SECRET_FREE_CODE) {
+    if (enteredCode === SECRET_FREE_CODE || enteredCode === HOLIDAY_CODE) {
       totalDisplay.textContent = "$0 (FREE)";
-      hiddenTotal.value = `$0 (Used Code: ${SECRET_FREE_CODE} — Was $${total})`;
+      hiddenTotal.value = `$0 (Used Code: ${enteredCode} — Was $${total})`;
       promoMsg.style.color = "#15803d";
-      promoMsg.textContent = "✓ VIP Code Applied! Your website build is 100% FREE.";
+      promoMsg.textContent = "✓ Holiday Promo Applied! Your website build is 100% FREE.";
     } else {
       totalDisplay.textContent = `$${total}`;
       hiddenTotal.value = `$${total}`;
@@ -79,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const formData = new FormData(form);
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch("https://web3forms.com", {
         method: "POST",
         body: formData
       });
@@ -97,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     } catch (error) {
       statusMsg.style.color = "#b91c1c";
-      statusMsg.textContent = "Something went wrong. Please email patr1ck6dr1scoll@gmail.com directly.";
+      statusMsg.textContent = "Something went wrong. Please email devstudio149@gmail.com directly.";
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = "Send My Website Specs";
