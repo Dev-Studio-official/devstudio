@@ -10,6 +10,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const checkboxes = document.querySelectorAll('input[name="Features"]');
   const colorInput = document.getElementById("brand-color");
   const colorHexText = document.getElementById("color-hex-text");
+  const secondaryColorInput = document.getElementById("secondary-color");
+  const secondaryHexText = document.getElementById("secondary-hex-text");
   const swatches = document.querySelectorAll(".swatch");
   const promoInput = document.getElementById("promo-code");
   const promoMsg = document.getElementById("promo-msg");
@@ -38,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
       totalDisplay.textContent = "$0 (FREE)";
       hiddenTotal.value = `$0 (Used Code: ${enteredCode} — Was $${total})`;
       promoMsg.style.color = "#15803d";
-      promoMsg.textContent = "✓ Holiday Promo Applied! Your website build is 100% FREE.";
+      promoMsg.textContent = "✓ Promo Applied! Your website build is 100% FREE.";
     } else {
       totalDisplay.textContent = `$${total}`;
       hiddenTotal.value = `$${total}`;
@@ -55,56 +57,74 @@ document.addEventListener("DOMContentLoaded", () => {
   checkboxes.forEach((c) => c.addEventListener("change", calculateTotal));
   promoInput.addEventListener("input", calculateTotal);
 
-  // 2. Interactive Color Picker
+  // 2. Interactive Color Pickers (Main + Secondary)
   function updateBrandColor(hex) {
+    if (!colorInput) return;
     colorInput.value = hex;
     colorHexText.textContent = hex.toUpperCase();
     document.documentElement.style.setProperty("--accent", hex);
   }
 
-  colorInput.addEventListener("input", (e) => updateBrandColor(e.target.value));
+  function updateSecondaryColor(hex) {
+    if (!secondaryColorInput) return;
+    secondaryColorInput.value = hex;
+    secondaryHexText.textContent = hex.toUpperCase();
+  }
+
+  if (colorInput) {
+    colorInput.addEventListener("input", (e) => updateBrandColor(e.target.value));
+  }
+  if (secondaryColorInput) {
+    secondaryColorInput.addEventListener("input", (e) => updateSecondaryColor(e.target.value));
+  }
 
   swatches.forEach((swatch) => {
     swatch.addEventListener("click", () => {
-      updateBrandColor(swatch.dataset.color);
+      if (swatch.classList.contains("secondary-swatch")) {
+        updateSecondaryColor(swatch.dataset.color);
+      } else {
+        updateBrandColor(swatch.dataset.color);
+      }
     });
   });
 
   // 3. Submit Form via Web3Forms API
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Sending...";
-    statusMsg.textContent = "";
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      statusMsg.textContent = "";
 
-    const formData = new FormData(form);
+      const formData = new FormData(form);
 
-    try {
-           const web3Url = "https://" + "https://web3forms.com" + "/submit";
-      const response = await fetch(web3Url, {
-        method: "POST",
-        body: formData
-      });
-      const result = await response.json();
+      try {
+        const response = await fetch("https://web3forms.com", {
+          method: "POST",
+          body: formData
+        });
+        const result = await response.json();
 
-      if (result.success) {
-        statusMsg.style.color = "#15803d";
-        statusMsg.textContent = "✓ Sent! I received your website specs and will reach out soon.";
-        form.reset();
-        promoMsg.textContent = "";
-        updateBrandColor("#0284c7");
-        calculateTotal();
-      } else {
-        throw new Error(result.message || "Submission failed");
+        if (result.success) {
+          statusMsg.style.color = "#15803d";
+          statusMsg.textContent = "✓ Sent! I received your website specs and will reach out soon.";
+          form.reset();
+          promoMsg.textContent = "";
+          updateBrandColor("#0284c7");
+          updateSecondaryColor("#1e293b");
+          calculateTotal();
+        } else {
+          throw new Error(result.message || "Submission failed");
+        }
+      } catch (error) {
+        statusMsg.style.color = "#b91c1c";
+        statusMsg.textContent = "Something went wrong. Please email devstudio149@gmail.com directly.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send My Website Specs";
       }
-    } catch (error) {
-      statusMsg.style.color = "#b91c1c";
-      statusMsg.textContent = "Something went wrong. Please email devstudio149@gmail.com directly.";
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Send My Website Specs";
-    }
-  });
+    });
+  }
 
   // 4. Clean Tab Switching
   const tabBtns = document.querySelectorAll(".tab-btn");
@@ -123,7 +143,6 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => openTab(btn.dataset.tab));
   });
 
-  // Connect Hero & Header anchor links (#build / #work) to their tabs
   document.querySelectorAll('a[href="#build"]').forEach((link) => {
     link.addEventListener("click", () => openTab("tab-build"));
   });
