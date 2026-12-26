@@ -104,4 +104,30 @@ document.addEventListener("DOMContentLoaded", () => {
       submitBtn.textContent = "Send My Website Specs";
     }
   });
+
+  // 4. Clean Tab Switching
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const tabPanels = document.querySelectorAll(".tab-panel");
+
+  function openTab(tabId) {
+    tabBtns.forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.tab === tabId);
+    });
+    tabPanels.forEach((panel) => {
+      panel.classList.toggle("active", panel.id === tabId);
+    });
+  }
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => openTab(btn.dataset.tab));
+  });
+
+  // Connect Hero & Header anchor links (#build / #work) to their tabs
+  document.querySelectorAll('a[href="#build"]').forEach((link) => {
+    link.addEventListener("click", () => openTab("tab-build"));
+  });
+
+  document.querySelectorAll('a[href="#work"]').forEach((link) => {
+    link.addEventListener("click", () => openTab("tab-work"));
+  });
 });
