@@ -80,7 +80,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const formData = new FormData(form);
 
     try {
-      const response = await fetch("https://web3forms.com", {
+           const web3Url = "https://" + "https://web3forms.com" + "/submit";
+      const response = await fetch(web3Url, {
         method: "POST",
         body: formData
       });
