@@ -242,6 +242,69 @@ a.work-card:hover {
   letter-spacing: 0.5px;
 }
 
+/* Compact Side Tab that Expands Over the Image on Hover */
+.work-thumb {
+  position: relative;
+  overflow: hidden;
+}
+
+.coming-soon-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 0;
+  max-width: 34px;
+  padding: 8px 10px;
+  border-radius: 999px 0 0 999px;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: transparent;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-right: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              padding 0.35s ease,
+              color 0.25s ease 0.08s,
+              background 0.25s ease,
+              border-radius 0.35s ease;
+  z-index: 5;
+}
+
+.coming-soon-badge::before {
+  content: "↗";
+  color: #ffffff;
+  font-size: 0.85rem;
+  margin-right: 8px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.work-card:hover .coming-soon-badge,
+.work-card:focus .coming-soon-badge,
+.coming-soon-card:hover .coming-soon-badge,
+.coming-soon-card:focus .coming-soon-badge,
+.coming-soon-card:active .coming-soon-badge {
+  max-width: calc(100% - 24px);
+  right: 12px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  background: var(--accent, #0284c7);
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.45);
+}
+
+.work-card:hover .coming-soon-badge::before,
+.coming-soon-card:hover .coming-soon-badge::before {
+  transform: translateX(2px);
+}
+
 /* Hero Title & Staggered Entrance Animation */
 @keyframes fadeSlideUp {
   0% {
