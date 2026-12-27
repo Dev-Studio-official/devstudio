@@ -18,6 +18,34 @@ document.addEventListener("DOMContentLoaded", () => {
   const submitBtn = document.getElementById("submit-btn");
   const statusMsg = document.getElementById("form-status");
 
+  let displayedAmount = 0;
+  let rollFrame = null;
+
+  // Smooth Number-Wheel Counter Animation
+  function animatePriceWheel(targetAmount, suffix = "") {
+    if (rollFrame) cancelAnimationFrame(rollFrame);
+
+    const startAmount = displayedAmount;
+    const duration = 380; // milliseconds
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      // Ease-out cubic so digits decelerate like a real mechanical wheel
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(startAmount + (targetAmount - startAmount) * eased);
+
+      displayedAmount = current;
+      totalDisplay.textContent = `$${current}${progress === 1 ? suffix : ""}`;
+
+      if (progress < 1) {
+        rollFrame = requestAnimationFrame(step);
+      }
+    }
+
+    rollFrame = requestAnimationFrame(step);
+  }
+
   // 1. Live Price Calculator + Promo Code Check
   function calculateTotal() {
     let total = 0;
@@ -37,12 +65,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const enteredCode = promoInput.value.trim().toUpperCase();
 
     if (enteredCode === SECRET_FREE_CODE || enteredCode === HOLIDAY_CODE) {
-      totalDisplay.textContent = "$0 (FREE)";
+      animatePriceWheel(0, " (FREE)");
       hiddenTotal.value = `$0 (Used Code: ${enteredCode} — Was $${total})`;
       promoMsg.style.color = "#15803d";
       promoMsg.textContent = "✓ Promo Applied! Your website build is 100% FREE.";
     } else {
-      totalDisplay.textContent = `$${total}`;
+      animatePriceWheel(total);
       hiddenTotal.value = `$${total}`;
       if (enteredCode.length > 0) {
         promoMsg.style.color = "#b91c1c";
@@ -56,6 +84,9 @@ document.addEventListener("DOMContentLoaded", () => {
   radios.forEach((r) => r.addEventListener("change", calculateTotal));
   checkboxes.forEach((c) => c.addEventListener("change", calculateTotal));
   promoInput.addEventListener("input", calculateTotal);
+
+  // Set initial price wheel on page load
+  calculateTotal();
 
   // 2. Interactive Color Pickers (Main + Secondary)
   function updateBrandColor(hex) {
@@ -99,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const formData = new FormData(form);
 
       try {
-               const endpoint = "https://api.web3forms.com/submit";
+        const endpoint = "https://api." + "web3forms.com" + "/submit";
         const response = await fetch(endpoint, {
           method: "POST",
           body: formData
